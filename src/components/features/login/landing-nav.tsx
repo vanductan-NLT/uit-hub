@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 
 interface Props {
-  onLogin: () => void;
-  loading?: boolean;
+  onSignIn: () => void;
+  onSignUp: () => void;
 }
 
 /** Sticky nav — animates smoothly from centered stack to top row on scroll */
-export default function LandingNav({ onLogin, loading }: Props) {
+export default function LandingNav({ onSignIn, onSignUp }: Props) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function LandingNav({ onLogin, loading }: Props) {
     <>
       {/* Reserves the unscrolled nav footprint (height driven by --lp-nav-h) so content starts below the fixed header without jumping */}
       <div className="lp-nav-spacer" aria-hidden="true" />
-      
+
       <nav className={`lp-nav${scrolled ? " lp-nav--scrolled" : ""}`}>
         <a href="#" className="lp-nav-logo" aria-label="UIT Hub trang chủ">
           <img src="/UITHUBLOGO.png" alt="" className="lp-nav-logo-img" />
@@ -32,18 +32,10 @@ export default function LandingNav({ onLogin, loading }: Props) {
         </a>
 
         <div className="lp-nav-actions">
-          <button
-            className="lp-btn-outline"
-            onClick={onLogin}
-            disabled={loading}
-          >
-            {loading ? "Đang chuyển hướng…" : "Đăng nhập"}
+          <button className="lp-btn-outline" onClick={onSignIn}>
+            Đăng nhập
           </button>
-          <button
-            className="lp-btn-primary"
-            onClick={onLogin}
-            disabled={loading}
-          >
+          <button className="lp-btn-primary" onClick={onSignUp}>
             Bắt đầu
           </button>
         </div>

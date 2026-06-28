@@ -1745,6 +1745,125 @@
 .lp-btn-sm  { padding: 10px 18px; font-size: 13px; }
 .lp-btn-lg  { padding: 16px 28px; font-size: 15px; }
 
+/* ── Login Modal ── */
+.lp-modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  animation: lp-modal-fade 0.18s ease-out;
+}
+@keyframes lp-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.lp-modal-card {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  width: 100%; max-width: 420px;
+  padding: 32px 28px 24px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
+  animation: lp-modal-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: 92vh; overflow-y: auto;
+}
+@keyframes lp-modal-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lp-modal-close {
+  position: absolute; top: 12px; right: 14px;
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; cursor: pointer;
+  font-size: 26px; line-height: 1; color: #64748B;
+  border-radius: 50%;
+  transition: background-color 0.15s, color 0.15s;
+}
+.lp-modal-close:hover:not(:disabled) { background: #F1F5F9; color: #1A1A2E; }
+.lp-modal-close:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.lp-modal-title {
+  font-size: 24px; font-weight: 800;
+  color: #1A1A2E;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.lp-modal-sub {
+  font-size: 13px; color: #64748B;
+  margin: 0 0 18px;
+}
+.lp-modal-sub strong { color: #2563EB; }
+
+.lp-modal-error {
+  background: #FEE2E2; border: 1px solid #FCA5A5; color: #991B1B;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 14px;
+}
+.lp-modal-info {
+  background: #DCFCE7; border: 1px solid #86EFAC; color: #14532D;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.lp-modal-form { display: flex; flex-direction: column; gap: 14px; }
+.lp-modal-field { display: flex; flex-direction: column; gap: 6px; }
+.lp-modal-field > span {
+  font-size: 13px; font-weight: 700; color: #334155;
+}
+.lp-modal-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  font-size: 14px; font-family: inherit;
+  background: #fff; color: #1A1A2E;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lp-modal-field input:focus {
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.lp-modal-field input:disabled { background: #F8FAFC; opacity: 0.7; cursor: not-allowed; }
+
+.lp-modal-submit { width: 100%; margin-top: 4px; }
+
+.lp-modal-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0 16px;
+  color: #94A3B8;
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.lp-modal-divider::before,
+.lp-modal-divider::after {
+  content: ""; flex: 1; height: 1px;
+  background: #E2E8F0;
+}
+
+.lp-modal-google { width: 100%; }
+
+.lp-modal-switch {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px; color: #64748B;
+}
+.lp-modal-switch button {
+  background: none; border: none; padding: 0; margin: 0;
+  color: #2563EB; font-weight: 700; cursor: pointer;
+  font-size: inherit; font-family: inherit;
+}
+.lp-modal-switch button:hover:not(:disabled) { text-decoration: underline; }
+.lp-modal-switch button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (max-width: 480px) {
+  .lp-modal-card { padding: 24px 20px 20px; border-radius: 16px; }
+  .lp-modal-title { font-size: 21px; }
+}
+
 /* ── Nav (Animated Sticky Header) ──
    Single source of truth for the header footprint. The spacer and the hero's
    min-height both read --lp-nav-h, so the layout can never disagree with the

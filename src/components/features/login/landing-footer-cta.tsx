@@ -1,10 +1,10 @@
 interface Props {
-  onLogin: () => void;
-  loading?: boolean;
+  onSignIn: () => void;
+  onSignUp: () => void;
 }
 
 /** Final blue CTA section + minimal footer — mirrors Duolingo's bottom green band */
-export default function LandingFooterCta({ onLogin, loading }: Props) {
+export default function LandingFooterCta({ onSignIn, onSignUp }: Props) {
   return (
     <>
       {/* ── CTA Band ── */}
@@ -14,18 +14,10 @@ export default function LandingFooterCta({ onLogin, loading }: Props) {
           <h2 className="lp-cta-heading">Bắt đầu hành trình học tập của bạn</h2>
           <p className="lp-cta-sub">Miễn phí. Không cần cài đặt. Chỉ cần email @gm.uit.edu.vn.</p>
           <div className="lp-cta-btns">
-            <button
-              className="lp-btn-white lp-btn-lg"
-              onClick={onLogin}
-              disabled={loading}
-            >
-              {loading ? "Đang chuyển hướng…" : "BẮT ĐẦU MIỄN PHÍ"}
+            <button className="lp-btn-white lp-btn-lg" onClick={onSignUp}>
+              BẮT ĐẦU MIỄN PHÍ
             </button>
-            <button
-              className="lp-btn-outline-white lp-btn-lg"
-              onClick={onLogin}
-              disabled={loading}
-            >
+            <button className="lp-btn-outline-white lp-btn-lg" onClick={onSignIn}>
               ĐÃ CÓ TÀI KHOẢN
             </button>
           </div>
