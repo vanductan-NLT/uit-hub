@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import LandingNav from "@/components/features/login/landing-nav";
 import LandingHero from "@/components/features/login/landing-hero";
 import LandingFeatureSections from "@/components/features/login/landing-feature-sections";
 import LandingFooterCta from "@/components/features/login/landing-footer-cta";
+import LoginModal from "@/components/features/login/login-modal";
+
+type ModalMode = "signin" | "signup";
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_domain: "Chỉ chấp nhận email @gm.uit.edu.vn. Vui lòng đăng nhập bằng email UIT.",
@@ -15,8 +17,8 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 export default function LoginForm() {
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const supabase = createClient();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<ModalMode>("signin");
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -26,25 +28,19 @@ export default function LoginForm() {
     }
   }, [searchParams]);
 
-  async function handleLogin() {
-    setError("");
-    setLoading(true);
-    const { error: authErr } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${location.origin}/auth/callback`,
-        queryParams: { hd: "gm.uit.edu.vn" },
-      },
-    });
-    if (authErr) {
-      setError(authErr.message);
-      setLoading(false);
-    }
+  function openSignIn() {
+    setModalMode("signin");
+    setModalOpen(true);
+  }
+
+  function openSignUp() {
+    setModalMode("signup");
+    setModalOpen(true);
   }
 
   return (
     <div className="lp-root">
-      <LandingNav onLogin={handleLogin} loading={loading} />
+      <LandingNav onSignIn={openSignIn} onSignUp={openSignUp} />
 
       {error && (
         <div role="alert" className="lp-global-error">
@@ -53,10 +49,16 @@ export default function LoginForm() {
       )}
 
       <main>
-        <LandingHero onLogin={handleLogin} loading={loading} />
+        <LandingHero onSignIn={openSignIn} onSignUp={openSignUp} />
         <LandingFeatureSections />
-<LandingFooterCta onLogin={handleLogin} loading={loading} />
+        <LandingFooterCta onSignIn={openSignIn} onSignUp={openSignUp} />
       </main>
+
+      <LoginModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        initialMode={modalMode}
+      />
     </div>
   );
 }

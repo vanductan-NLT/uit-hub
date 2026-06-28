@@ -1,6 +1,6 @@
 interface Props {
-  onLogin: () => void;
-  loading?: boolean;
+  onSignIn: () => void;
+  onSignUp: () => void;
 }
 
 const SUBJECTS = [
@@ -17,7 +17,7 @@ const SUBJECTS = [
 ];
 
 /** Hero — phone mockup right, text + CTAs left, subject strip bottom */
-export default function LandingHero({ onLogin, loading }: Props) {
+export default function LandingHero({ onSignIn, onSignUp }: Props) {
   return (
     <section className="lp-hero">
       {/* Text side */}
@@ -32,10 +32,10 @@ export default function LandingHero({ onLogin, loading }: Props) {
         </p>
 
         <div className="lp-hero-btns">
-          <button className="lp-btn-primary lp-btn-lg" onClick={onLogin} disabled={loading}>
-            {loading ? "Đang chuyển hướng…" : "BẮT ĐẦU MIỄN PHÍ"}
+          <button className="lp-btn-primary lp-btn-lg" onClick={onSignUp}>
+            BẮT ĐẦU MIỄN PHÍ
           </button>
-          <button className="lp-btn-outline lp-btn-lg" onClick={onLogin} disabled={loading}>
+          <button className="lp-btn-outline lp-btn-lg" onClick={onSignIn}>
             ĐÃ CÓ TÀI KHOẢN
           </button>
         </div>
@@ -89,7 +89,7 @@ export default function LandingHero({ onLogin, loading }: Props) {
         <button className="lp-subjects-arrow lp-subjects-arrow--left" aria-hidden="true">‹</button>
         <div className="lp-subjects-scroll">
           {[...SUBJECTS, ...SUBJECTS].map((s, i) => (
-            <button key={i} className="lp-subject-chip" onClick={onLogin}>
+            <button key={i} className="lp-subject-chip" onClick={onSignUp}>
               <span className="lp-subject-icon">{s.icon}</span>
               <span className="lp-subject-label">{s.label}</span>
             </button>
